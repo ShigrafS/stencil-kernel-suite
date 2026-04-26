@@ -2,11 +2,6 @@ import os
 import time
 import random
 
-# Simulation Parameters
-ROWS = 20
-COLS = 40
-STEPS = 100
-DELAY = 0.05
 
 def initialize_grid_random(rows, cols):
     """Random initialization"""
@@ -28,8 +23,8 @@ def count_neighbors_stencil(grid, r, c, rows, cols):
             count += grid[nr][nc]
     return count
 
-def compute_next_state(current_grid, next_grid, rows, cols):
-    """Update kernel"""
+def stencil_kernel(current_grid, next_grid, rows, cols):
+    """Stencil-based update kernel"""
     # Iterate over domain
     for r in range(rows):
         for c in range(cols):
@@ -47,11 +42,11 @@ def compute_next_state(current_grid, next_grid, rows, cols):
                 else:
                     next_grid[r][c] = 0
 
-def render_grid(grid, step):
+def render_grid(grid, step, rows, cols):
     """Terminal rendering"""
     os.system('cls' if os.name == 'nt' else 'clear')
     print(f"Conway's Game of Life - HPC Stencil Demo")
-    print(f"Step: {step} | Domain: {ROWS}x{COLS}")
+    print(f"Step: {step} | Domain: {rows}x{cols}")
     
     output = []
     for row in grid:
@@ -59,9 +54,8 @@ def render_grid(grid, step):
         output.append(line)
     print("\n".join(output))
 
-def run_simulation():
+def run_simulation(rows, cols, steps, delay):
     """Simulation driver"""
-    rows, cols = ROWS, COLS
     
     # Double buffering setup
     grid_a = initialize_grid_random(rows, cols)
@@ -72,18 +66,18 @@ def run_simulation():
 
     # Main loop
     try:
-        for t in range(STEPS):
-            render_grid(current_grid, t)
+        for t in range(steps):
+            render_grid(current_grid, t, rows, cols)
             
             # Compute step
-            compute_next_state(current_grid, next_grid, rows, cols)
+            stencil_kernel(current_grid, next_grid, rows, cols)
             
             # Buffer swap
             current_grid, next_grid = next_grid, current_grid
             
-            time.sleep(DELAY)
+            time.sleep(delay)
     except KeyboardInterrupt:
         print("\nSimulation terminated by user.")
 
 if __name__ == "__main__":
-    run_simulation()
+    run_simulation(rows=20, cols=40, steps=100, delay=0.05)
