@@ -10,6 +10,8 @@ def initialize_grid_random(rows, cols):
 
 def count_neighbors_stencil(grid, r, c, rows, cols):
     """3x3 stencil"""
+    # ITERATIVE STENCIL COMPUTATION
+    # Each timestep is computed via full-domain iteration
     count = 0
     # 3x3 stencil logic
     for dr in [-1, 0, 1]:
@@ -25,6 +27,7 @@ def count_neighbors_stencil(grid, r, c, rows, cols):
 
 def stencil_kernel(current_grid, next_grid, rows, cols):
     """Stencil-based update kernel"""
+    # ITERATION: structured grid traversal (row-major nested loops)
     # Iterate over domain
     for r in range(rows):
         for c in range(cols):
