@@ -4,9 +4,7 @@ This program simulates Conway's Game of Life using a 2D stencil update over a st
 
 ## Computation Model
 
-- **Iteration:** The simulation uses nested loops over a 2D grid (row-major traversal).
-
-The entire computation is performed using iterative stencil updates across discrete timesteps.
+- **Iteration:** The simulation utilizes nested `for` loops (row-major traversal) for the stencil updates. This iterative model is chosen to optimize grid traversal and avoid the overhead associated with deep recursive calls.
 
 ## Structure
 
